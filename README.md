@@ -1,5 +1,9 @@
 # Europeana pipeline
 
+## ⚠️ This repository is archived.
+
+It is no longer maintained.
+
 The Europeana-pipeline is a continuation of the [LOD aggregator](https://github.com/netwerk-digitaal-erfgoed/lod-aggregator) project. The goal is to investigate if a linked data pipeline can be designed that can harvest linked data from different sources and convert the information to the Europeana Data Model (EDM) and make the ingest to the Europeana harvesting platform possible. The goal of this project is to expand the [LOD aggregator](https://github.com/netwerk-digitaal-erfgoed/lod-aggregator) and investigate how the pipeline could work in an automated CI/CD process.
 
 The architecture of the has been designed with modularity in mind as well as the use of as many standardized and already available tooling as possible to reduce the amount of custom build code. The architecture of the pipeline is visible in [figure 1](#figure-1).
@@ -187,7 +191,6 @@ The `gitlab-ci.yml` contains the necessary instructions for the gitlab CI to run
 To accommodate for transforming multiple datasets in a single go the repository also has a `configuration.tsv` file. The tab delimited file contains the different variables that need to be set per dataset and can be easily expanded.
 
 At the moment the tsv has the following headers:`SOURCE_DATASET`,`DESTINATION_DATASET`,`LOCAL_QUERY` corresponding with the environment variables needed to be set. The CI/CD and the local docker images will use the configuration file if the header variables have not been set. To run the docker images locally with the `configuration.tsv` file. Remove the environment variables (`SOURCE_DATASET`,`DESTINATION_DATASET`,`LOCAL_QUERY`) from the docker commands when running the docker images from the command line. The docker images will automatically use the `configuration.tsv` file.
-
 
 ## 4. Acceptance/Production mode
 
